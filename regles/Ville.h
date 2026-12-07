@@ -6,6 +6,7 @@
 
 class Route
 {
+    
     public:
         Route(nk_uint32 id, nk_uint32 debut, nk_uint32 fin, nk_uint32 difficulte);
         nk_uint32 ObtenirId() const { return mId; }
