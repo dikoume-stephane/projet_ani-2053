@@ -1,7 +1,8 @@
 #pragma once
 
-using namespace nkentseu;
+
 #include <NKCore/NkTypes.h>
+using namespace nkentseu;
 
 // Constantes de la journée
 inline constexpr nk_uint32 kDureeJournee = 300;   // 300 pas de logique
