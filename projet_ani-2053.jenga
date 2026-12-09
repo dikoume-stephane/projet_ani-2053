@@ -39,6 +39,6 @@ with workspace("projet_ani-2053"):
     with project("test_partie"):
         consoleapp()
         language("C++")
-        files(["tests/TestPartie.cpp"])
+        files(["tests/*.cpp"])
         includedirs(["regles"])
         dependson(["regles"])
