@@ -83,3 +83,6 @@ __pycache__/
 
 #kits
 kits/
+
+# configuration nkcode
+.nkcode/

@@ -35,6 +35,7 @@ with workspace("projet_ani-2053"):
         language("C++")
         files(["regles/**.cpp"])
         includedirs(["regles"])
+        usenkcanvas()
 
     with project("test_partie"):
         consoleapp()
