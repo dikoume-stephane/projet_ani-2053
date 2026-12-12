@@ -81,5 +81,8 @@ Build/
 __pycache__/
 *.py[cod]
 
-# Kits
+#kits
 Kits/
+
+# configuration nkcode
+.nkcode/
