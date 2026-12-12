@@ -10,6 +10,8 @@ with workspace("projet_ani-2053"):
     configurations(['Debug', 'Release'])
     targetoses([TargetOS.WINDOWS, TargetOS.LINUX])
     targetarchs([TargetArch.X86_64])
+
+    loadkit("NKCanvas")
     
     # Default toolchain (auto-detected)
     # usetoolchain("host-gcc")
@@ -27,3 +29,17 @@ with workspace("projet_ani-2053"):
     # Project: MboaVeroo (fichier .jenga separe, inclus)
     with include("MboaVeroo/MboaVeroo.jenga"):
         pass
+
+    with project("regles"):
+        staticlib()
+        language("C++")
+        files(["regles/**.cpp"])
+        includedirs(["regles"])
+        usenkcanvas()
+
+    with project("test_partie"):
+        consoleapp()
+        language("C++")
+        files(["tests/*.cpp"])
+        includedirs(["regles"])
+        dependson(["regles"])

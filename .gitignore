@@ -80,3 +80,9 @@ Build/
 # Python
 __pycache__/
 *.py[cod]
+
+#kits
+kits/
+
+# configuration nkcode
+.nkcode/
