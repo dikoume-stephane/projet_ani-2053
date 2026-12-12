@@ -12,6 +12,8 @@ with workspace("projet_ani-2053"):
     targetarchs([TargetArch.X86_64])
 
     loadkit("NKCanvas")
+    loadkit("NKNetwork")
+    loadkit("NKAudio")
     
     # Default toolchain (auto-detected)
     # usetoolchain("host-gcc")
