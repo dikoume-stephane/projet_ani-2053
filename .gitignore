@@ -82,7 +82,7 @@ __pycache__/
 *.py[cod]
 
 #kits
-Kits/
+kits/
 
 # configuration nkcode
 .nkcode/
