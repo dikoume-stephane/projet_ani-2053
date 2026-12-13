@@ -12,6 +12,18 @@ with workspace("projet_ani-2053"):
     targetarchs([TargetArch.X86_64])
 
     loadkit("NKCanvas")
+
+    import os
+    from pathlib import Path
+    _llvm = Path(os.environ["LOCALAPPDATA"]) / "Programs/NKCode/tools/compilers/llvm-mingw/bin"
+
+    with toolchain("llvm-mingw", "clang"):
+        settarget("Windows", "x86_64", "mingw")
+        ccompiler(str(_llvm / "clang.exe"))
+        cppcompiler(str(_llvm / "clang++.exe"))
+        linker(str(_llvm / "clang++.exe"))
+        archiver(str(_llvm / "llvm-ar.exe"))
+    usetoolchain("llvm-mingw")
     
     # Default toolchain (auto-detected)
     # usetoolchain("host-gcc")
@@ -41,6 +53,8 @@ with workspace("projet_ani-2053"):
         windowedapp()
         language("C++")
         files(["ecran/**.cpp"])
+        # Ecran.h inclut regles/Partie.h : ce chemin doit se resoudre depuis la
+        # racine du workspace ("."), et non depuis le dossier regles.
         includedirs(["ecran", "regles", "."])
 
         dependson(["regles"])
