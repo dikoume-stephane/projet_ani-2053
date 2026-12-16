@@ -33,13 +33,14 @@ with workspace("projet_ani-2053"):
     with project("regles"):
         staticlib()
         language("C++")
-        files(["regles/**.cpp"])
-        includedirs(["regles"])
+        files(["regles/src/**.cpp"])
+        includedirs(["regles/include"])
         usenkcanvas()
 
     with project("test_partie"):
         consoleapp()
         language("C++")
         files(["tests/*.cpp"])
-        includedirs(["regles"])
+        includedirs(["regles/include"])
         dependson(["regles"])
+        usenkcanvas()
